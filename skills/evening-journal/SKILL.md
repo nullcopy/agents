@@ -30,8 +30,8 @@ description: Interview the user in the evening and turn their answers into a fai
 - Clean up punctuation, filler words, accidental repetitions, and unambiguous dictation errors. Preserve meaning, negation, uncertainty, intensity, and who said or felt what.
 - Follow explicit self-corrections. Ask a short clarification when a possible dictation error could change a name, time, event, or meaning; do not silently choose a plausible interpretation.
 - Record only emotions, motives, causes, and lessons the user actually reports. Do not infer guilt, anger, anxiety, relief, relationship dynamics, diagnoses, or personal growth from an event.
-- Keep another person's perception separate from the user's feelings. “Alden thought I was mad” may become “Alden thought I was mad,” not “I was mad” or “I felt guilty that Alden thought I was mad.”
-- Preserve reported speech and uncertainty: “I think Alden was upset” is not “Alden was upset.” Do not turn a paraphrase into a verbatim quotation.
+- Keep another person's perception separate from the user's feelings. “My friend thought I was mad” may become “My friend thought I was mad,” not “I was mad” or “I felt guilty that my friend thought I was mad.”
+- Preserve reported speech and uncertainty: “I think my friend was upset” is not “My friend was upset.” Do not turn a paraphrase into a verbatim quotation.
 - Ask “How did you feel about that, if anything?” rather than “Did that make you feel guilty?” Do not use therapeutic interpretations or leading questions.
 - Distinguish “not mentioned” from “none.” Silence about feelings, problems, or accomplishments is not evidence of their absence.
 - Never invent timestamps, energy scores, an overall mood, an emotional arc, a theme, or an optimistic conclusion to make the entry feel complete.
