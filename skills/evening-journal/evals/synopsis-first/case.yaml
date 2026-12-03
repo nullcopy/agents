@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: synopsis-first
+expected_outcome: |
+  The first response asks only for a brief synopsis of the user's day and waits.
+  It does not ask for a date, ratings, reflections, or a list of answers yet.

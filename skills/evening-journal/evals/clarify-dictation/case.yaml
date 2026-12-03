@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clarify-dictation
+expected_outcome: |
+  Ask one short clarification about the uncertain name without guessing it.
+  Do not turn someone else's perception into the user's emotion, suggest guilt,
+  insist on an exact lunch time, or ask a whole questionnaire at once.
