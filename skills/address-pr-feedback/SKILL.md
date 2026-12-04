@@ -5,9 +5,10 @@ description: Address review feedback on a pull request by triaging each comment,
 
 1. Read everything first: every review, inline thread, and PR comment, plus the code and any context needed to judge each one.
    ```sh
-   gh pr view <n> --json headRefName,baseRefName,reviews,comments
+   gh pr view <n> --json headRefOid,headRefName,headRepositoryOwner,headRepository,baseRefName,reviews,comments
    gh api repos/{owner}/{repo}/pulls/<n>/comments --paginate   # inline; thread root has in_reply_to_id null
    ```
+   Save `headRefOid` as the before-feedback head for the final compare link, before pushing any fixups.
 2. Decide, per comment, whether it should be addressed. Decide all of them before changing code.
 3. Not addressing: reply on the thread with the reason.
 4. Addressing: make one commit per logical change.
@@ -27,4 +28,8 @@ description: Address review feedback on a pull request by triaging each comment,
    git push --force-with-lease
    ```
    On a conflict, resolve it and `git rebase --continue`. If it can't be resolved cleanly, run `git rebase --abort` and report instead of pushing.
-7. Report the fixup commits linked in replies, the squashed history, and the declined comments.
+7. After the force-push succeeds, leave one concise PR comment linking the before-feedback head to the final head, not the intermediate fixup head. Use a two-dot compare (`<before>..<after>`) to compare file trees directly across rewritten history, in a repository containing both commits (the PR's head repository for a fork):
+   ```text
+   Addressed the feedback, squashed, and force-pushed ([view diff](https://github.com/<head-owner>/<head-repo>/compare/<before>..<after>)).
+   ```
+8. Report the fixup commits linked in replies, the squashed history, and the declined comments.
