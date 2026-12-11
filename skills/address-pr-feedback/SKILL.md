@@ -28,8 +28,8 @@ description: Address review feedback on a pull request by triaging each comment,
    git push --force-with-lease
    ```
    On a conflict, resolve it and `git rebase --continue`. If it can't be resolved cleanly, run `git rebase --abort` and report instead of pushing.
-7. After the force-push succeeds, leave one concise PR comment linking the before-feedback head to the final head, not the intermediate fixup head. Use a two-dot compare (`<before>..<after>`) to compare file trees directly across rewritten history, in a repository containing both commits (the PR's head repository for a fork):
+7. After the force-push succeeds, leave one PR comment in this exact format, linking the before-feedback head to the final head, not the intermediate fixup head. Use a two-dot compare (`<before>..<after>`) to compare file trees directly across rewritten history, in a repository containing both commits (the PR's head repository for a fork):
    ```text
-   Addressed the feedback, squashed, and force-pushed ([view diff](https://github.com/<head-owner>/<head-repo>/compare/<before>..<after>)).
+   Force-pushed to address feedback. ([view diff](https://github.com/<head-owner>/<head-repo>/compare/<before>..<after>))
    ```
 8. Report the fixup commits linked in replies, the squashed history, and the declined comments.
