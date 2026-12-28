@@ -13,11 +13,12 @@ description: Plan and prioritise work from a Dagny board on the main thread and 
 
 3. Before dispatch, show a compact fenced monospace preview: dependency edges (e.g. `D-12 → D-13` means `D-13` waits for `D-12`), groups that can run in parallel, and blocked tasks with their blockers. Do not dispatch a blocked task.
 
-4. If prioritisation needs a decision, group only the outstanding choices in one native form (on OpenCode, one `question` call with a single `questions` array, native custom answers and Submit), or ask together in one chat message. Respect explicit priorities and proceed without a form if none are outstanding. Dismissal cancels the proposed dispatch.
+4. Group outstanding priorities and model selection in one native form (on OpenCode, one `question` call with a single `questions` array, native custom answers and Submit), or ask together in one chat message. Skip explicit answers. Dismissal cancels the proposed dispatch.
+   - **Model** — Before any children launch, choose one model for the dispatch, even if priorities are resolved. Skip the tab if the user already chose a model or no children will launch. Offer Inherit current model, eligible OpenCode favorites, and native custom `providerID/modelID[#variant]` using the [subagent model selection procedure](../_shared/references/subagent-models.md).
 
 5. Give every dispatched unit its own worktree and branch before spawning it. Assign one owner per unit; two subagents must never share a worktree, branch, or files. In previews, choices, progress, and reports qualify displayed branches independently against their repositories: `<remote>/<branch>` for an unambiguous local alias, `<owner>/<repo>:<branch>` for a missing or ambiguous alias or on GitHub, and `local:<branch>` for a local-only branch. Keep raw refs for Git and API calls.
 
-6. Spawn one background subagent per unit with standalone context. Use [the subagent brief](references/brief.md). Require subagents to report blockers instead of expanding scope. Red CI, a merge conflict, an unclear brief, or a decision that is not theirs comes back to the main thread.
+6. Validate the selected model and any variant for the dispatch before launching. Spawn one background subagent per unit with standalone context. Pass the same validated override to every child or omit it for inheritance. Use [the subagent brief](references/brief.md). Require subagents to report blockers instead of expanding scope. Red CI, a merge conflict, an unclear brief, or a decision that is not theirs comes back to the main thread.
 
 7. Do next-step planning and non-overlapping work on the main thread while subagents run. Keep heavy reading, building, and long tool output inside the subagents.
 
