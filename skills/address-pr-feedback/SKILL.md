@@ -3,12 +3,12 @@ name: address-pr-feedback
 description: Address review feedback on a pull request by triaging each comment, committing fixes as fixup!/amend! commits, replying on every thread, then autosquashing and force-pushing. Use when asked to address, handle, or respond to PR review comments.
 ---
 
-1. Read everything first: every review, inline thread, and PR comment, plus the code and any context needed to judge each one.
+1. Identify the PR's repository as `owner/repo` (`<pr-repo>`). Read every review, inline thread, and PR comment, plus the code and any context needed to judge each one.
    ```sh
-   gh pr view <n> --json headRefOid,headRefName,headRepositoryOwner,headRepository,baseRefName,reviews,comments
+   gh pr view <n> --repo <pr-repo> --json headRefOid,headRefName,headRepository,baseRefName,reviews,comments
    gh api repos/{owner}/{repo}/pulls/<n>/comments --paginate   # inline; thread root has in_reply_to_id null
    ```
-   Save `headRefOid` as the before-feedback head for the final compare link, before pushing any fixups.
+   Save `headRefOid` as `<before>` before pushing any fixups, and the head repository's `nameWithOwner` as `<head-repo>`.
 2. Decide, per comment, whether it should be addressed. Decide all of them before changing code.
 3. Not addressing: reply on the thread with the reason.
 4. Addressing: make one commit per logical change.
@@ -28,8 +28,9 @@ description: Address review feedback on a pull request by triaging each comment,
    git push --force-with-lease
    ```
    On a conflict, resolve it and `git rebase --continue`. If it can't be resolved cleanly, run `git rebase --abort` and report instead of pushing.
-7. After the force-push succeeds, leave one PR comment in this exact format, linking the before-feedback head to the final head, not the intermediate fixup head. Use a two-dot compare (`<before>..<after>`) to compare file trees directly across rewritten history, in a repository containing both commits (the PR's head repository for a fork):
-   ```text
-   Force-pushed to address feedback. ([view diff](https://github.com/<head-owner>/<head-repo>/compare/<before>..<after>))
+7. After the force-push succeeds, save `git rev-parse HEAD` as `<after>` and run the shared helper to verify the PR head and post the compare comment. Resolve `<skill-dir>` from this `SKILL.md`:
+   ```sh
+   "<skill-dir>/../_shared/scripts/force-push-comment.sh" address-pr-feedback <pr-repo> <n> <head-repo> <before> <after>
    ```
+   If verification or commenting fails, report that separately without repeating the push.
 8. Report the fixup commits linked in replies, the squashed history, and the declined comments.

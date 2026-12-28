@@ -35,9 +35,9 @@ description: Rebase a GitHub pull request onto the latest target branch, force-p
    git push --force-with-lease=refs/heads/<head-branch>:<before> <head-remote> HEAD:refs/heads/<head-branch>
    ```
    Use the explicit saved SHA in the lease, not an unconditional force or a tracking ref that a background fetch can advance. If the lease fails, stop and inspect the new remote commits; do not overwrite them. If permission is denied, report the blocker and preserve the local rebased branch. Do not create a replacement PR or branch without permission.
-8. After the push succeeds, verify the PR's `headRefOid` equals `<after>`. Leave one concise PR comment with the actual target branch and a two-dot compare in the head repository, which contains both commits:
+8. After the push succeeds, run the shared helper to verify the PR's `headRefOid` equals `<after>` and post the before/after compare comment. Resolve `<skill-dir>` from this `SKILL.md`:
    ```sh
-   gh pr comment <n> --repo <base-owner>/<base-repo> --body 'Rebased onto the latest <target-branch> and force-pushed ([view diff](https://github.com/<head-repo>/compare/<before>..<after>)).'
+   "<skill-dir>/../_shared/scripts/force-push-comment.sh" rebase <base-owner>/<base-repo> <n> <head-repo> <before> <after> <target-branch>
    ```
    Never post a success comment after a failed push. If the comment fails, report that separately without repeating the push.
 9. Report the PR URL, final head, checks, and comment URL, or the blocker and location of the preserved branch.
