@@ -1,14 +1,14 @@
 ---
 name: review
-description: Review a pull request by verifying each claimed issue is actually fixed, judging the design against the codebase, checking safety and correctness, and flagging new functions that duplicate existing ones. Use when asked to review a PR.
+description: Review a pull request when asked by checking claimed fixes, design, safety, correctness, and duplication, with optional GitHub publication.
 ---
 
 1. Read everything before judging anything:
    ```sh
-   gh pr view <n> --json title,body,headRefName,baseRefName
-   gh pr diff <n>
-   gh pr checkout <n>   # to read code in context
+   gh pr view <n> --repo <pr-repo> --json title,body,headRefOid,headRefName,headRepository,baseRefName
+   gh pr diff <n> --repo <pr-repo>
    ```
+   Pin the full `headRefOid` and verify the diff and code you inspect match it. Use a clean checkout or isolated worktree to read code in context. Qualify any displayed branch independently against its repository: `<remote>/<branch>` for an unambiguous local alias, `<owner>/<repo>:<branch>` for a missing or ambiguous alias or on GitHub, and `local:<branch>` for a local-only branch.
 
 2. Claimed issues: list every issue the PR claims to address — fixes/closes/resolves references in the body plus anything its commits point to.
    - Read each issue in full, comments included, until you can state why the pre-PR code fails and what a correct fix must change.
@@ -29,6 +29,10 @@ description: Review a pull request by verifying each claimed issue is actually f
    - Search by the operation's name and synonyms, by inputs and outputs, and by what its callers needed; also compare within the PR itself.
    - If an existing function fits, or generalizes to fit, the finding is to reuse or extend it instead of rewriting.
 
-6. Report findings in the conversation: each with `file:line`, what is wrong, and the smallest concrete fix. Group blocking (unfixed claim, correctness, safety) above suggestions (design, duplication, tests). Brief and direct.
+6. Above the form, show a compact fenced monospace overview with the reviewed short head ID and numbered findings. Put blockers (unfixed claim, correctness, safety) above suggestions (design, duplication, tests). Give each finding a `file:line`, the issue, and the smallest concrete fix.
 
-7. Ask whether to post the review on GitHub. If yes, follow `references/posting.md` — one review; every finding is an inline comment on the code, the review body is only the reviewed commit and ACK/NACK (request changes if anything is blocking, approve otherwise), and nothing is summarised in the body.
+7. Group outstanding choices in one native form (on OpenCode, one `question` call with a single `questions` array, native custom answers and Submit). Without forms, ask together in one chat message. Skip explicit answers and inapplicable choices; dismissal cancels posting.
+   - **Findings** — Include all or select by number.
+   - **Verdict** — ACK when no blockers remain; NACK when any blocker remains. Omitting a blocker from publication does not clear it.
+   - **Publish** — Chat only or post one GitHub review.
+8. If posting was explicitly selected, follow [the posting procedure](references/posting.md) for one inline review pinned to the reviewed commit. If the head changed, stop and refresh the review and approval. Report the verdict and the review URL if posted.
