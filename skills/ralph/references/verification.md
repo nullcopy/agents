@@ -4,7 +4,7 @@ Give each new verifier the original problem, acceptance criteria, user constrain
 
 Require the verifier to inspect the diff and independently run the relevant checks or reproduce the behavior. Check every criterion, cover relevant edge cases, and look for regressions, scope creep, or weakened checks. If a check already failed on the base, compare the actual failures; do not count a required check as passing if its result is still unknown.
 
-Ask for one verdict with evidence:
+For each numbered criterion, report whether it is verified on this candidate and cite the check result or reproduction evidence; distinguish failures from missing evidence. Then give one verdict:
 
 - `PASS`: all criteria are satisfied and no blocking finding remains. List the commands or reproduction steps taken and their results.
 - `FAIL`: name each blocking finding, cite the relevant code or failing check, and say what evidence would resolve it.

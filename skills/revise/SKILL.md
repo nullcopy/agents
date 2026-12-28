@@ -7,6 +7,7 @@ description: Propose and, with approval, rewrite the commit series of a PR or br
 
 1. Read applicable repository instructions. Identify the PR or branch; default to the current branch. For a PR, read its title, description, state, and base and head metadata. Fetch the target branch from the base repository and the head branch from its actual repository, which may be a fork. Check that the fetched head matches the PR metadata; resolve any mismatch before proceeding. For a branch, use the user's target, an associated PR's base, or a clearly identifiable integration branch. A feature branch's upstream is not necessarily its target.
 2. Obtain enough history to inspect the full ancestry, deepening a shallow checkout if needed. Pin the actual target tip and original head by full commit ID. Before offering a push, identify the existing destination repository and ref and pin its original remote head separately from any local head. Do not offer to overwrite remote-only work or push to an uncertain destination.
+   - Qualify every displayed branch in graphs, forms, progress, and results. Resolve its repository independently against local remotes: use `<remote>/<branch>` for an unambiguous alias, `<owner>/<repo>:<branch>` when there is no unambiguous alias or on GitHub, and `local:<branch>` for local-only branches. Keep raw refs and repository identities separate from display labels.
 3. Inspect `git merge-base --all "$target" "$head"` and the graph. A later merge from the target can obscure the real fork; inspect the first-parent history and merge parents. Use `git merge-base --fork-point` with the target ref's reflog as evidence if the target was rewritten. Validate that the chosen fork is an ancestor of the head with `git merge-base --is-ancestor "$fork" "$head"`. Ask ahead of the proposal only if an unclear target or competing boundaries prevent an accurate proposal; show the plausible boundaries in that case.
 4. Read the full history, each commit's patch, and the cumulative change:
    ```sh
@@ -18,18 +19,17 @@ description: Propose and, with approval, rewrite the commit series of a PR or br
 ## Review together
 
 5. Post one concise chat overview with two fenced monospace graphs above the form. Use unambiguous short hashes in chat, form questions, and final reports.
-   - **Current:** Render Git's actual lanes, using both pinned tips and excluding all parents of the fork and their history. For example:
+   - **Current:** Render the pinned tips and fork with the shared graph script. Resolve `<skill-dir>` from this `SKILL.md`:
      ```sh
-     git log --graph --oneline --decorate=short --no-color "$target" "$head" --not $(git rev-parse "$fork^@") --
+     "<skill-dir>/../_shared/scripts/commit-graph.sh" "$target" "$head" "$fork" "$target_label" "$head_label"
      ```
-     Label both tips `target: <branch>` and `head: <branch>` (on the same line if they coincide) and append `◀ FORK POINT` to the fork's commit line. Preserve the graph's topology.
    - **Proposed:** Show the linear stack newest-first, one commit subject or short description per line, with no hashes. Keep feature summaries and per-commit sourcing out of the overview and form.
-6. Ask all four questions in one native multi-question form (on OpenCode, one `question` call with a single `questions` array). Use native submission. If unavailable, put the graphs and all four questions in a single chat message.
-   - **Base** — “Which commit should the revised series start from?” Offer the existing fork (recommended/default), the latest pinned target tip if it has advanced, and custom input. Label commits by short hash. The fork is the topic's source boundary; the chosen starting commit is where to put the new series and need not be an ancestor of the original head. Clarify whether a custom commit changes the source boundary or the starting commit if unclear.
+6. Group the four choices in one native form (on OpenCode, one `question` call with a single `questions` array, native custom answers and Submit). Skip explicit answers and inapplicable choices; proceed if all choices are explicit. Without forms, put the graphs and outstanding questions in a single chat message.
+   - **Base** — “Which commit should the revised series start from?” Offer the existing fork (recommended/default), the latest pinned target tip if it has advanced, and custom input. Label commits by short hash; include the qualified branch for the target tip. The fork is the topic's source boundary; the chosen starting commit is where to put the new series and need not be an ancestor of the original head. Clarify whether a custom commit changes the source boundary or the starting commit if unclear.
    - **Commits** — “Are the proposed commits acceptable?” Offer Approve, Request changes, and Keep current history.
-   - **Push** — “Force-push upon completion?” Offer Local only (default), Force-push when a destination is known and safe, and Force-push + comment only for an associated open PR.
+   - **Push** — Name the qualified destination when available. Offer Local only (default), Force-push when a destination is known and safe, and Force-push + comment only for an associated open PR.
    - **Instructions** — “Any special instructions?” Offer None (default) and custom text.
-7. Wait for explicit approval to rewrite. Rejection or dismissal is not approval. Resolve and validate any custom commit before using it. If the answers materially change the series, update the graphs and ask for approval in one refreshed form. Choosing the latest pinned target does not require another form when the shown series still applies. Require an explicit push choice before publishing.
+7. Wait for explicit approval to rewrite. Rejection or dismissal cancels the rewrite. Resolve and validate any custom commit before using it. If the answers materially change the series, update the graphs and ask for approval in one refreshed form. Choosing the latest pinned target does not require another form when the shown series still applies. Require an explicit push choice before publishing.
 
 ## Rewrite and verify
 
@@ -46,4 +46,4 @@ description: Propose and, with approval, rewrite the commit series of a PR or br
     "<skill-dir>/../_shared/scripts/force-push-comment.sh" revise <pr-repo> <n> <head-repo> <before> <after>
     ```
     Pass both repositories as `owner/repo` and use full commit IDs. Do not create a PR or post a comment for a branch with no associated PR. Report comment failure separately from the push.
-11. Report the result branch, short head ID, checks and any blockers, and the PR/comment URLs when relevant.
+11. Report the qualified result branch, short head ID, checks and any blockers, and the PR/comment URLs when relevant. Use `local:<branch>` for a local-only result.
